@@ -1,7 +1,7 @@
 {
   "name": "@f-reza/bd-phone-format",
-  "version": "1.0.0",
-  "description": "Normalize, validate and mask Bangladeshi mobile number formats.",
+  "version": "1.1.0",
+  "description": "Normalize, validate, format and mask Bangladeshi mobile numbers.",
   "type": "commonjs",
   "main": "./index.js",
   "types": "./index.d.ts",

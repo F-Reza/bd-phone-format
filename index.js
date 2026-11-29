@@ -1,7 +1,7 @@
 'use strict';
 
 const banglaZero = '০'.charCodeAt(0);
-const mobileNumberPattern = /^(?:0|\+?880)(1[0-9]{9})$/;
+const mobileNumberPattern = /^(?:0|\+?880|00880|\(\+880\))(1[0-9]{9})$/;
 
 function normalizePhone(input) {
   if (typeof input !== 'string') {
@@ -24,6 +24,24 @@ function isValidPhone(input) {
   return normalizePhone(input) !== null;
 }
 
+function formatPhone(input, { digits = 'english' } = {}) {
+  const normalized = normalizePhone(input);
+
+  if (normalized === null) {
+    return null;
+  }
+
+  const localFormat = '0' + normalized.slice(4, 8) + '-' + normalized.slice(8);
+
+  if (digits === 'bangla') {
+    return localFormat.replace(/[0-9]/g, (digit) =>
+      String.fromCharCode(banglaZero + Number(digit)),
+    );
+  }
+
+  return localFormat;
+}
+
 function maskPhone(input) {
   const normalized = normalizePhone(input);
 
@@ -38,4 +56,5 @@ function maskPhone(input) {
 
 exports.normalizePhone = normalizePhone;
 exports.isValidPhone = isValidPhone;
+exports.formatPhone = formatPhone;
 exports.maskPhone = maskPhone;
