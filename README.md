@@ -7,7 +7,7 @@ A zero-dependency JavaScript package for normalizing, validating, formatting, an
 Add this line to your project's `.npmrc`.
 
 ```ini
-@f-reza:registry=https://npm.pkg.github.com
+@f-reza:registry=https://npm.pkg.github.com 
 ```
 
 Sign in with your GitHub username. When npm asks for a password, enter a GitHub personal access token (classic) with the `read:packages` scope.
@@ -55,7 +55,7 @@ The package accepts 11-digit local mobile numbers starting with `01` and interna
 Run the tests with Node.js 24. There are no dependencies to install.
 
 ```sh
-npm test
+npm test 
 ```
 
 ## Publishing a new version
