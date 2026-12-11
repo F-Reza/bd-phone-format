@@ -1,4 +1,4 @@
-# BD Phone Format
+# BD Phone Format 
 
 A zero-dependency JavaScript package for normalizing, validating, formatting, and masking Bangladeshi mobile numbers. It supports Bangla and English digits and includes TypeScript declarations.
 
